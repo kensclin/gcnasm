@@ -21,15 +21,21 @@ echo "=== Build time: ${TOTAL_MS} ms ==="
 echo "Output: $TOP/build/gqa_attn.exe"
 echo ""
 
-# Run benchmark
-echo "=== Causal ==="
-./build/gqa_attn.exe --causal
+# Run benchmarks: d=256 (current default) then d=128
+echo "=== d=256 Causal ==="
+./build/gqa_attn.exe -d 256 --causal
 echo ""
-echo "=== Causal N=16384 ==="
-./build/gqa_attn.exe --causal -n 16384
+echo "=== d=256 Causal N=16384 ==="
+./build/gqa_attn.exe -d 256 --causal -n 16384
 echo ""
-echo "=== Non-causal ==="
-./build/gqa_attn.exe --no-causal
+echo "=== d=256 Non-causal ==="
+./build/gqa_attn.exe -d 256 --no-causal
 echo ""
-echo "=== Non-causal N=16384 ==="
-./build/gqa_attn.exe --no-causal -n 16384
+echo "=== d=256 Non-causal N=16384 ==="
+./build/gqa_attn.exe -d 256 --no-causal -n 16384
+echo ""
+echo "=== d=128 Causal ==="
+./build/gqa_attn.exe -d 128 --causal
+echo ""
+echo "=== d=128 Non-causal ==="
+./build/gqa_attn.exe -d 128 --no-causal
